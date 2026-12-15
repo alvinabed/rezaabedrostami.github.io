@@ -1,0 +1,993 @@
+/* ==========================================
+   ANIMATED DEVELOPER BACKGROUND
+========================================== */
+
+#root {
+  isolation: isolate;
+}
+
+.developer-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  background: #050816;
+
+  user-select: none;
+}
+
+/* ==========================================
+   CONTENT LAYER
+========================================== */
+
+#root > main,
+#root > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   AMBIENT GLOWS
+========================================== */
+
+.developer-glow {
+  position: absolute;
+
+  width: 650px;
+  height: 650px;
+
+  border-radius: 50%;
+  filter: blur(130px);
+
+  animation: ambient-drift 25s ease-in-out infinite;
+}
+
+.glow-blue {
+  top: -25%;
+  left: -15%;
+
+  background: rgba(37, 99, 235, 0.15);
+}
+
+.glow-purple {
+  right: -20%;
+  top: 20%;
+
+  background: rgba(124, 58, 237, 0.12);
+
+  animation-delay: -8s;
+}
+
+.glow-cyan {
+  bottom: -30%;
+  left: 30%;
+
+  background: rgba(6, 182, 212, 0.10);
+
+  animation-delay: -16s;
+}
+
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(70px, 45px, 0);
+  }
+}
+
+/* ==========================================
+   DIGITAL GRID
+========================================== */
+
+.developer-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(96, 165, 250, 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(96, 165, 250, 0.045) 1px,
+      transparent 1px
+    );
+
+  background-size: 65px 65px;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 20%,
+    transparent 90%
+  );
+}
+
+/* ==========================================
+   PROGRAMMING ORBIT SYSTEM
+========================================== */
+
+.developer-orbit-scene {
+  position: absolute;
+
+  top: 50%;
+  left: 65%;
+
+  width: clamp(450px, 65vw, 850px);
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+
+  opacity: 0.48;
+}
+
+.developer-orbit {
+  position: absolute;
+
+  border-radius: 50%;
+
+  animation: developer-rotation 65s linear infinite;
+}
+
+.orbit-outer {
+  inset: 0;
+
+  border: 1px solid rgba(96, 165, 250, 0.25);
+
+  box-shadow:
+    0 0 60px rgba(37, 99, 235, 0.06),
+    inset 0 0 60px rgba(37, 99, 235, 0.04);
+}
+
+.orbit-middle {
+  inset: 13%;
+
+  border: 1px dashed rgba(167, 139, 250, 0.25);
+
+  animation-duration: 95s;
+  animation-direction: reverse;
+}
+
+.orbit-inner {
+  inset: 26%;
+
+  border: 1px solid rgba(34, 211, 238, 0.22);
+
+  animation-duration: 45s;
+  animation-direction: reverse;
+}
+
+/* Programming nodes */
+
+.developer-orbit-node {
+  position: absolute;
+
+  translate: -50% -50%;
+
+  width: 62px;
+  height: 62px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 18px;
+
+  background: rgba(15, 23, 42, 0.85);
+
+  border: 1px solid rgba(96, 165, 250, 0.35);
+
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.15);
+
+  color: #93c5fd;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.orbit-outer .developer-orbit-node {
+  animation: developer-rotation 65s linear infinite reverse;
+}
+
+.orbit-inner .developer-orbit-node {
+  width: 48px;
+  height: 48px;
+
+  color: #67e8f9;
+  font-size: 15px;
+
+  animation: developer-rotation 45s linear infinite;
+}
+
+.developer-core {
+  position: absolute;
+
+  inset: 39%;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 30%;
+
+  background: rgba(37, 99, 235, 0.06);
+
+  border: 1px solid rgba(96, 165, 250, 0.20);
+
+  box-shadow:
+    0 0 90px rgba(37, 99, 235, 0.10);
+
+  color: rgba(96, 165, 250, 0.45);
+
+  font-family: monospace;
+  font-size: clamp(22px, 4vw, 52px);
+
+  animation: core-pulse 8s ease-in-out infinite;
+}
+
+@keyframes developer-rotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes core-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   FLOATING PROGRAMMING CODE
+========================================== */
+
+.floating-code-container {
+  position: absolute;
+  inset: 0;
+}
+
+.floating-code {
+  position: absolute;
+
+  left: var(--code-x);
+  top: var(--code-y);
+
+  color: rgba(96, 165, 250, 0.14);
+
+  font-family:
+    "Cascadia Code",
+    "Consolas",
+    monospace;
+
+  font-size: 13px;
+  letter-spacing: 0.5px;
+
+  white-space: nowrap;
+
+  animation:
+    code-drift
+    var(--code-duration)
+    ease-in-out
+    infinite;
+
+  animation-delay: var(--code-delay);
+}
+
+.floating-code:nth-child(3n) {
+  color: rgba(167, 139, 250, 0.16);
+}
+
+.floating-code:nth-child(3n + 1) {
+  color: rgba(34, 211, 238, 0.13);
+}
+
+@keyframes code-drift {
+  0%, 100% {
+    transform: translate3d(0, 25px, 0);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translate3d(20px, -40px, 0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   DIGITAL PARTICLES
+========================================== */
+
+.developer-particle {
+  position: absolute;
+
+  left: var(--particle-x);
+  top: var(--particle-y);
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background: #60a5fa;
+
+  box-shadow: 0 0 9px #60a5fa;
+
+  animation:
+    particle-float
+    var(--particle-duration)
+    ease-in-out
+    infinite;
+
+  animation-delay: var(--particle-delay);
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate3d(0, 15px, 0);
+    opacity: 0.15;
+  }
+
+  50% {
+    transform: translate3d(15px, -35px, 0);
+    opacity: 0.65;
+  }
+}
+
+/* ==========================================
+   ANIMATION CONTROL
+========================================== */
+
+.background-animation-control {
+  position: fixed;
+
+  bottom: 24px;
+  left: 24px;
+
+  z-index: 40;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 11px 15px;
+
+  background: rgba(15, 23, 42, 0.85);
+
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+
+  backdrop-filter: blur(12px);
+
+  color: #94a3b8;
+
+  font-size: 12px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.background-animation-control:hover {
+  border-color: #60a5fa;
+  color: white;
+}
+
+.developer-background.is-paused * {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================
+   MOBILE OPTIMIZATION
+========================================== */
+
+@media (max-width: 768px) {
+  .developer-orbit-scene {
+    left: 50%;
+    opacity: 0.30;
+  }
+
+  .developer-glow {
+    width: 350px;
+    height: 350px;
+    filter: blur(85px);
+  }
+
+  .floating-code {
+    font-size: 10px;
+  }
+
+  .floating-code:nth-child(even) {
+    display: none;
+  }
+
+  .developer-particle:nth-child(even) {
+    display: none;
+  }
+
+  .background-animation-control {
+    left: 12px;
+    bottom: 12px;
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .developer-background *,
+  .developer-background *::before,
+  .developer-background *::after {
+    animation: none !important;
+  }
+
+  .background-animation-control {
+    display: none;
+  }
+}
+
+/* ==========================================
+   GLOBAL GLASSMORPHISM DESIGN
+========================================== */
+
+/* Transparent sections */
+
+#home,
+#about,
+#experience,
+#projects,
+#research,
+#skills,
+#contact {
+  background: transparent !important;
+}
+
+/* Subtle alternating section surfaces */
+
+#about,
+#research,
+#skills {
+  background: rgba(5, 8, 22, 0.18) !important;
+}
+
+/* Premium glass cards */
+
+#projects article,
+#skills article,
+#experience article > div:last-child,
+#about .bg-slate-900,
+#research .bg-slate-900,
+#contact .bg-slate-900,
+.glass-panel {
+
+  background: linear-gradient(
+    135deg,
+    rgba(20, 30, 52, 0.72),
+    rgba(8, 15, 30, 0.78)
+  ) !important;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  border: 1px solid
+    rgba(148, 163, 184, 0.18);
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Smaller glass elements */
+
+#about .bg-white\/5,
+#research .bg-white\/5,
+#skills .bg-white\/5 {
+
+  background: rgba(30, 41, 59, 0.30);
+}
+
+/* Premium hover effect */
+
+#projects article:hover,
+#skills article:hover,
+#experience article > div:last-child:hover,
+#about .bg-slate-900:hover,
+#research .bg-slate-900:hover,
+#contact .bg-slate-900:hover {
+
+  border-color:
+    rgba(96, 165, 250, 0.45);
+
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.30),
+    0 0 25px rgba(59, 130, 246, 0.08);
+}
+
+/* Floating glass navigation */
+
+.premium-navbar {
+  background: rgba(8, 13, 27, 0.76);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border-color:
+    rgba(148, 163, 184, 0.20);
+}
+
+/* Glass contact inputs */
+
+#contact input,
+#contact textarea {
+  background: rgba(5, 8, 22, 0.55);
+}
+
+/* Glass footer */
+
+#root > footer {
+  background: rgba(5, 8, 22, 0.75);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Protect text readability */
+
+main .text-slate-400 {
+  color: #a8b5c8;
+}
+
+main .text-slate-500 {
+  color: #94a3b8;
+}
+
+/* Mobile glass performance */
+
+@media (max-width: 768px) {
+  #projects article,
+  #skills article,
+  #experience article > div:last-child,
+  #about .bg-slate-900,
+  #research .bg-slate-900,
+  #contact .bg-slate-900,
+  .glass-panel {
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    background: rgba(12, 20, 38, 0.85) !important;
+  }
+}
+
+/* ==========================================
+   DEVELOPER GALAXY
+========================================== */
+
+.galaxy-background {
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      #101c38 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 70%,
+      #160d30 0%,
+      transparent 45%
+    ),
+    #03050f;
+}
+
+/* ==========================================
+   COSMIC NEBULA
+========================================== */
+
+.galaxy-nebula {
+  position: absolute;
+
+  width: 65vw;
+  height: 65vw;
+
+  max-width: 1000px;
+  max-height: 1000px;
+
+  border-radius: 50%;
+
+  filter: blur(85px);
+
+  animation: nebula-drift 35s ease-in-out infinite;
+}
+
+.nebula-blue {
+  top: -30%;
+  left: -20%;
+
+  background: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.18),
+    transparent 65%
+  );
+}
+
+.nebula-purple {
+  right: -25%;
+  top: 10%;
+
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.17),
+    transparent 65%
+  );
+
+  animation-delay: -10s;
+}
+
+.nebula-cyan {
+  bottom: -40%;
+  left: 20%;
+
+  background: radial-gradient(
+    circle,
+    rgba(6, 182, 212, 0.13),
+    transparent 65%
+  );
+
+  animation-delay: -20s;
+}
+
+.nebula-indigo {
+  top: 35%;
+  left: 40%;
+
+  background: radial-gradient(
+    circle,
+    rgba(79, 70, 229, 0.13),
+    transparent 65%
+  );
+
+  animation-delay: -15s;
+}
+
+@keyframes nebula-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(80px, -60px, 0) scale(1.15);
+  }
+}
+
+/* ==========================================
+   DISTANT GALAXY STARS
+========================================== */
+
+.galaxy-starfield,
+.galaxy-travellers,
+.galaxy-shooting-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.galaxy-star {
+  position: absolute;
+
+  left: var(--star-x);
+  top: var(--star-y);
+
+  width: var(--star-size);
+  height: var(--star-size);
+
+  border-radius: 50%;
+
+  background: var(--star-color);
+
+  box-shadow:
+    0 0 6px var(--star-color),
+    0 0 12px var(--star-color);
+
+  opacity: 0.35;
+
+  animation:
+    galaxy-twinkle
+    var(--star-duration)
+    ease-in-out
+    infinite;
+
+  animation-delay: var(--star-delay);
+}
+
+@keyframes galaxy-twinkle {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: scale(1.3);
+  }
+}
+
+/* ==========================================
+   FLOATING PROGRAMMING SYMBOLS
+========================================== */
+
+.galaxy-traveller {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  white-space: nowrap;
+
+  opacity: var(--symbol-opacity);
+
+  transform: translate3d(
+    var(--rest-x),
+    var(--rest-y),
+    0
+  );
+
+  animation:
+    galaxy-travel
+    var(--travel-duration)
+    linear
+    infinite;
+
+  animation-delay: var(--travel-delay);
+}
+
+.galaxy-symbol {
+  color: var(--symbol-color);
+
+  font-family:
+    "Cascadia Code",
+    "Consolas",
+    monospace;
+
+  font-size: var(--symbol-size);
+
+  font-weight: 500;
+
+  letter-spacing: 1px;
+
+  text-shadow:
+    0 0 10px var(--symbol-color),
+    0 0 24px var(--symbol-color);
+}
+
+.galaxy-symbol-star {
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--symbol-color);
+
+  box-shadow:
+    0 0 8px var(--symbol-color),
+    0 0 20px var(--symbol-color);
+}
+
+@keyframes galaxy-travel {
+  0% {
+    transform: translate3d(
+      var(--from-x),
+      var(--from-y),
+      0
+    );
+
+    opacity: 0;
+  }
+
+  12% {
+    opacity: var(--symbol-opacity);
+  }
+
+  88% {
+    opacity: var(--symbol-opacity);
+  }
+
+  100% {
+    transform: translate3d(
+      var(--to-x),
+      var(--to-y),
+      0
+    );
+
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   SHOOTING STARS
+========================================== */
+
+.galaxy-shooting-star {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 0;
+
+  opacity: 0;
+
+  animation:
+    shooting-star-travel
+    var(--shoot-duration)
+    linear
+    infinite;
+
+  animation-delay: var(--shoot-delay);
+}
+
+.galaxy-shooting-head {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 4px;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: #e0f2fe;
+
+  box-shadow:
+    0 0 8px var(--star-color),
+    0 0 16px var(--star-color),
+    0 0 30px var(--star-color);
+}
+
+.galaxy-trail {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: var(--trail-length);
+  height: 1px;
+
+  transform-origin: right center;
+
+  transform: rotate(var(--trail-angle));
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--star-color)
+  );
+
+  box-shadow: 0 0 8px var(--star-color);
+}
+
+/* Align trails precisely in modern browsers */
+
+@supports (transform: rotate(atan2(1px, 1px))) {
+  .galaxy-trail {
+    transform: rotate(
+      atan2(
+        calc(var(--to-y) - var(--from-y)),
+        calc(var(--to-x) - var(--from-x))
+      )
+    );
+  }
+}
+
+@keyframes shooting-star-travel {
+  0% {
+    transform: translate3d(
+      var(--from-x),
+      var(--from-y),
+      0
+    );
+
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.65;
+  }
+
+  85% {
+    opacity: 0.4;
+  }
+
+  100% {
+    transform: translate3d(
+      var(--to-x),
+      var(--to-y),
+      0
+    );
+
+    opacity: 0;
+  }
+}
+
+/* ==========================================
+   MOBILE OPTIMIZATION
+========================================== */
+
+@media (max-width: 768px) {
+
+  .galaxy-nebula {
+    width: 90vw;
+    height: 90vw;
+
+    filter: blur(50px);
+  }
+
+  .galaxy-star:nth-child(even) {
+    display: none;
+  }
+
+  .galaxy-traveller:nth-child(even) {
+    display: none;
+  }
+
+  .galaxy-shooting-star:nth-child(even) {
+    display: none;
+  }
+
+  .galaxy-symbol {
+    font-size: 12px;
+
+    text-shadow:
+      0 0 8px var(--symbol-color);
+  }
+}
+
+/* ==========================================
+   PAUSE GALAXY ANIMATION
+========================================== */
+
+.galaxy-background.is-paused * {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .galaxy-background * {
+    animation: none !important;
+  }
+
+  .galaxy-shooting-layer {
+    display: none;
+  }
+
+  .galaxy-star {
+    opacity: 0.3;
+  }
+
+  .galaxy-traveller {
+    opacity: 0.15;
+  }
+}

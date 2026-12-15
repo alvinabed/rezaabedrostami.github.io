@@ -1,4 +1,7 @@
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import AnimatedBackground from "./components/AnimatedBackground";
+
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Experience from "./sections/Experience";
@@ -6,12 +9,15 @@ import Projects from "./sections/Projects";
 import Research from "./sections/Research";
 import Skills from "./sections/Skills";
 import Contact from "./sections/Contact";
-import Footer from "./components/Footer";
+
 import "./styles/premium.css";
+import "./styles/animated-background.css";
 
 function App() {
   return (
     <>
+      <AnimatedBackground />
+
       <Navbar />
 
       <main>

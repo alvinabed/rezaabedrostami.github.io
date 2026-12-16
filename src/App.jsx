@@ -1,6 +1,8 @@
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AnimatedBackground from "./components/AnimatedBackground";
+import InteractiveEffects from "./components/InteractiveEffects";
+import InteractiveTerminal from "./components/InteractiveTerminal";
 
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -12,11 +14,19 @@ import Contact from "./sections/Contact";
 
 import "./styles/premium.css";
 import "./styles/animated-background.css";
+import "./styles/interactive-effects.css";
+import "./styles/terminal.css";
+
+import "./styles/video-showcase.css";
 
 function App() {
   return (
     <>
       <AnimatedBackground />
+
+      <InteractiveEffects />
+
+      <InteractiveTerminal />
 
       <Navbar />
 

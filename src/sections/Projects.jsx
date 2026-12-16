@@ -136,7 +136,7 @@ function Projects() {
 
         <motion.div
           layout={!reduceMotion}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-7 items-start"
+          className="projects-grid tilt-grid grid md:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch"
         >
 
           <AnimatePresence>
@@ -168,7 +168,7 @@ function Projects() {
                   transition={{
                     duration: reduceMotion ? 0 : 0.3,
                   }}
-                  className="group bg-slate-900 border border-white/10 rounded-2xl overflow-hidden hover:border-blue-500/40 transition-colors"
+                  className="project-card tilt-card group bg-slate-900 border border-white/10 rounded-2xl overflow-hidden hover:border-blue-500/40 transition-colors h-full flex flex-col"
                 >
 
                   {/* Project Image */}
@@ -235,7 +235,10 @@ function Projects() {
 
                   {/* Project Content */}
 
-                  <div className="p-6">
+                  <div
+                     className="project-card-content p-6 flex flex-col flex-1"
+                      tabIndex={0}
+                >
 
                     <div className="flex items-center justify-between gap-2 text-xs mb-3">
 
@@ -265,6 +268,55 @@ function Projects() {
                       {project.description}
                     </p>
 
+                    {/* Project Video */}
+
+          {project.video && (
+          <div className="project-video-showcase">
+
+          <div className="project-video-header">
+
+              <div className="project-video-indicator" />
+
+               <span>PROJECT SHOWCASE</span>
+
+              <span className="project-video-label">
+        DEMO
+      </span>
+
+    </div>
+
+              <div className="project-video-container">
+
+            <video
+            controls
+            playsInline
+             preload="metadata"
+             aria-label={`${project.title} project demonstration`}
+             className="project-video-player"
+      >
+
+        <source
+          src={`${baseUrl}${project.video}`}
+          type="video/mp4"
+        />
+
+        Your browser does not support video playback.
+
+      </video>
+
+    </div>
+
+    <div className="project-video-caption">
+
+      <span className="project-video-dot" />
+
+      Product Design & Interactive Prototype
+
+    </div>
+
+  </div>
+)}
+
                     {/* Technologies */}
 
                     <div className="flex flex-wrap gap-2 mt-5">
@@ -286,7 +338,7 @@ function Projects() {
 
                     {/* Project Links */}
 
-                    <div className="flex flex-wrap gap-3 mt-6">
+                    <div className="flex flex-wrap gap-3 mt-auto pt-6">
 
                       {project.github && (
 

@@ -142,7 +142,7 @@ function About() {
           </motion.div>
 
           {/* Expertise Cards */}
-          <div className="grid sm:grid-cols-2 gap-5">
+          <div className="tilt-grid grid sm:grid-cols-2 gap-5">
 
             {expertise.map((item, index) => {
               const Icon = item.icon;
@@ -157,7 +157,7 @@ function About() {
                     duration: 0.5,
                     delay: index * 0.1,
                   }}
-                  className="group bg-slate-900 border border-white/10 rounded-2xl p-6 hover:border-blue-500/50 hover:-translate-y-1 transition-all duration-300"
+                  className="tilt-card group bg-slate-900 border border-white/10 rounded-2xl p-6 hover:border-blue-500/50 transition-colors duration-300"
                 >
                   <div className="w-12 h-12 flex items-center justify-center bg-blue-500/10 text-blue-400 rounded-xl mb-5">
                     <Icon size={25} />

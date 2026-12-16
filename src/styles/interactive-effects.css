@@ -1,0 +1,241 @@
+/* ==========================================
+   INTERACTIVE GALAXY EXPERIENCE
+========================================== */
+
+.galaxy-cursor {
+  display: none;
+}
+
+/* ==========================================
+   DESKTOP INTERACTIVE EFFECTS
+========================================== */
+
+@media (hover: hover)
+  and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+  /* ========================================
+     3D TILT CARDS
+  ======================================== */
+
+  .tilt-grid {
+    perspective: 1200px;
+  }
+
+  .tilt-card {
+    position: relative;
+
+    rotate:
+      var(--tilt-axis-x, 1)
+      var(--tilt-axis-y, 0)
+      0
+      var(--tilt-angle, 0deg);
+
+    transition:
+      rotate 180ms ease-out,
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+
+    border-radius: 20px;
+  }
+
+  .tilt-card[data-tilting="true"] {
+    z-index: 2;
+
+    border-color:
+      rgba(96, 165, 250, 0.45) !important;
+
+    box-shadow:
+      0 25px 65px rgba(0, 0, 0, 0.35),
+      0 0 35px rgba(59, 130, 246, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* ========================================
+     DYNAMIC GLASS SPOTLIGHT
+  ======================================== */
+
+  .tilt-card::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+      350px circle at
+        var(--spot-x, 50%)
+        var(--spot-y, 50%),
+
+      rgba(125, 211, 252, 0.13),
+
+      rgba(96, 165, 250, 0.045) 40%,
+
+      transparent 75%
+    );
+
+    opacity: 0;
+
+    transition: opacity 400ms ease;
+  }
+
+  .tilt-card[data-tilting="true"]::after {
+    opacity: 1;
+  }
+
+  /* ========================================
+     CUSTOM GALAXY CURSOR
+  ======================================== */
+
+  .galaxy-cursor {
+    display: block;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 0;
+    height: 0;
+
+    z-index: 90;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transition: opacity 200ms ease;
+
+    will-change: transform;
+  }
+
+  .galaxy-cursor[data-visible="true"] {
+    opacity: 1;
+  }
+
+  /* Neon ring */
+
+  .galaxy-cursor-ring {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid
+      rgba(103, 232, 249, 0.75);
+
+    border-radius: 50%;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+
+    box-shadow:
+      0 0 12px rgba(34, 211, 238, 0.3),
+      inset 0 0 8px rgba(34, 211, 238, 0.12);
+
+    transition:
+      transform 250ms ease,
+      border-color 250ms ease,
+      background-color 250ms ease,
+      box-shadow 250ms ease;
+  }
+
+  /* Ambient light around cursor */
+
+  .galaxy-cursor-glow {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100px;
+    height: 100px;
+
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+      circle,
+      rgba(34, 211, 238, 0.09),
+      transparent 70%
+    );
+  }
+
+  /* ========================================
+     CURSOR OVER INTERACTIVE ELEMENTS
+  ======================================== */
+
+  .galaxy-cursor[data-interactive="true"]
+  .galaxy-cursor-ring {
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.65);
+
+    background: rgba(167, 139, 250, 0.05);
+
+    border-color: #a78bfa;
+
+    box-shadow:
+      0 0 20px rgba(167, 139, 250, 0.35),
+      inset 0 0 15px rgba(167, 139, 250, 0.08);
+  }
+
+  .galaxy-cursor[data-interactive="true"]
+  .galaxy-cursor-glow {
+
+    background: radial-gradient(
+      circle,
+      rgba(167, 139, 250, 0.1),
+      transparent 70%
+    );
+  }
+}
+
+/* ==========================================
+   PAUSE FX INTEGRATION
+========================================== */
+
+#root:has(.developer-background.is-paused)
+.galaxy-cursor {
+  opacity: 0 !important;
+}
+
+#root:has(.developer-background.is-paused)
+.tilt-card {
+  rotate: none !important;
+}
+
+#root:has(.developer-background.is-paused)
+.tilt-card::after {
+  opacity: 0 !important;
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .galaxy-cursor {
+    display: none !important;
+  }
+
+  .tilt-card {
+    rotate: none !important;
+  }
+
+  .tilt-card::after {
+    display: none;
+  }
+}

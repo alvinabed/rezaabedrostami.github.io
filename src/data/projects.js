@@ -9,6 +9,7 @@ const projects = [
     year: "2026",
     featured: true,
     image: null,
+    video: "videos/TalkieTrail.mp4",
 
     description:
       "Designed user-centred digital experiences for an audio streaming and commerce platform during my internship at Twilight21.",

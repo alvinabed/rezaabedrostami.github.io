@@ -1,0 +1,564 @@
+/* ==========================================
+   INTERACTIVE DEVELOPER TERMINAL
+========================================== */
+
+:root {
+  --terminal-green: #4ade80;
+  --terminal-cyan: #67e8f9;
+  --terminal-purple: #a78bfa;
+  --terminal-muted: #64748b;
+}
+
+/* ==========================================
+   FLOATING LAUNCHER
+========================================== */
+
+.terminal-launcher {
+  position: fixed;
+  bottom: 86px;
+  right: 24px;
+  z-index: 45;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 19px;
+
+  border-radius: 15px;
+  border: 1px solid rgba(103, 232, 249, 0.25);
+
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.9),
+    rgba(8, 15, 30, 0.8)
+  );
+
+  backdrop-filter: blur(20px);
+  color: var(--terminal-cyan);
+
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(34, 211, 238, 0.08);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.terminal-launcher:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--terminal-cyan);
+
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(34, 211, 238, 0.18);
+}
+
+/* ==========================================
+   ONLINE STATUS
+========================================== */
+
+.terminal-online-dot {
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: var(--terminal-green);
+
+  box-shadow: 0 0 12px var(--terminal-green);
+}
+
+/* ==========================================
+   TERMINAL WINDOW
+========================================== */
+
+.developer-terminal {
+  position: fixed;
+  inset: 0;
+
+  margin: auto;
+  padding: 0;
+
+  width: min(850px, calc(100% - 32px));
+  height: min(650px, calc(100dvh - 40px));
+
+  max-width: none;
+  max-height: none;
+
+  overflow: hidden;
+
+  border-radius: 22px;
+  border: 1px solid rgba(103, 232, 249, 0.2);
+
+  background: linear-gradient(
+    145deg,
+    rgba(8, 15, 30, 0.96),
+    rgba(3, 7, 18, 0.95)
+  );
+
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  color: #e2e8f0;
+
+  font-family:
+    "Cascadia Code",
+    "Consolas",
+    monospace;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(34, 211, 238, 0.08);
+}
+
+.developer-terminal[open] {
+  display: flex;
+  flex-direction: column;
+
+  animation: terminal-appear 0.3s ease-out;
+}
+
+.developer-terminal:not([open]) {
+  display: none;
+}
+
+.developer-terminal::backdrop {
+  background: rgba(2, 6, 23, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+@keyframes terminal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   MAXIMIZED MODE
+========================================== */
+
+.developer-terminal.terminal-maximized {
+  width: calc(100% - 32px);
+  height: calc(100dvh - 32px);
+}
+
+/* ==========================================
+   WINDOW HEADER
+========================================== */
+
+.terminal-header {
+  min-height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  padding: 12px 20px;
+
+  background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.terminal-window-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.terminal-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.terminal-dot.red {
+  background: #ff5f57;
+}
+
+.terminal-dot.yellow {
+  background: #febc2e;
+}
+
+.terminal-dot.green {
+  background: #28c840;
+}
+
+.terminal-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-width: 0;
+
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.terminal-title svg {
+  color: var(--terminal-cyan);
+  flex-shrink: 0;
+}
+
+.terminal-window-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.terminal-window-actions button {
+  display: grid;
+  place-items: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 8px;
+
+  background: transparent;
+  color: #94a3b8;
+
+  cursor: pointer;
+}
+
+.terminal-window-actions button:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: white;
+}
+
+/* ==========================================
+   STATUS BAR
+========================================== */
+
+.terminal-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding: 11px 22px;
+
+  background: rgba(34, 211, 238, 0.025);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.08);
+
+  color: var(--terminal-muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.terminal-status-bar > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--terminal-green);
+}
+
+/* ==========================================
+   TERMINAL OUTPUT
+========================================== */
+
+.terminal-output {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 25px;
+
+  font-size: 13px;
+  line-height: 1.8;
+
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.terminal-entry {
+  margin-bottom: 18px;
+}
+
+.terminal-entry pre {
+  font: inherit;
+
+  margin: 0;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.terminal-welcome {
+  color: var(--terminal-cyan);
+}
+
+.terminal-command-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.terminal-prompt {
+  color: var(--terminal-green);
+  font-weight: 600;
+}
+
+.terminal-command {
+  color: #f8fafc;
+  margin-bottom: 8px;
+}
+
+.terminal-output .terminal-output {
+  padding: 0;
+  overflow: visible;
+  color: #cbd5e1;
+}
+
+.terminal-error {
+  color: #fca5a5;
+}
+
+.terminal-download {
+  display: inline-block;
+  margin-top: 12px;
+
+  color: var(--terminal-cyan);
+  text-decoration: underline;
+}
+
+/* ==========================================
+   COMMAND INPUT
+========================================== */
+
+.terminal-input-area {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 0 18px;
+  padding: 13px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+
+  background: rgba(74, 222, 128, 0.035);
+
+  font-size: 13px;
+}
+
+.terminal-input-area:focus-within {
+  border-color: rgba(74, 222, 128, 0.5);
+
+  box-shadow:
+    0 0 20px rgba(74, 222, 128, 0.06);
+}
+
+.terminal-input-icon {
+  color: var(--terminal-green);
+  flex-shrink: 0;
+}
+
+.terminal-input-area input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  padding: 4px;
+
+  border: none;
+
+  background: transparent;
+  color: #f8fafc;
+
+  font-family: inherit;
+  font-size: inherit;
+
+  caret-color: var(--terminal-green);
+}
+
+.terminal-input-area input:focus {
+  outline: none;
+}
+
+.terminal-input-area input::placeholder {
+  color: #475569;
+}
+
+.terminal-run-button {
+  padding: 7px 10px;
+
+  border-radius: 7px;
+  border: 1px solid rgba(74, 222, 128, 0.2);
+
+  background: rgba(74, 222, 128, 0.08);
+
+  color: var(--terminal-green);
+
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   QUICK COMMANDS
+========================================== */
+
+.terminal-quick-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  padding: 15px 20px;
+}
+
+.terminal-quick-commands button {
+  padding: 6px 12px;
+
+  border-radius: 7px;
+  border: 1px solid rgba(103, 232, 249, 0.12);
+
+  background: rgba(103, 232, 249, 0.035);
+
+  color: #94a3b8;
+
+  font-family: inherit;
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.terminal-quick-commands button:hover {
+  border-color: var(--terminal-cyan);
+
+  background: rgba(103, 232, 249, 0.08);
+
+  color: var(--terminal-cyan);
+}
+
+/* ==========================================
+   TERMINAL FOOTER
+========================================== */
+
+.terminal-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding: 11px 20px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  color: var(--terminal-muted);
+  font-size: 10px;
+}
+
+/* ==========================================
+   MOBILE DESIGN
+========================================== */
+
+@media (max-width: 640px) {
+
+  .terminal-launcher {
+    right: 14px;
+    bottom: 80px;
+
+    padding: 12px;
+  }
+
+  .terminal-launcher > span:not(.terminal-online-dot) {
+    display: none;
+  }
+
+  .developer-terminal,
+  .developer-terminal.terminal-maximized {
+    width: calc(100% - 16px);
+    height: calc(100dvh - 24px);
+
+    border-radius: 16px;
+  }
+
+  .terminal-header {
+    padding: 10px 12px;
+  }
+
+  .terminal-title {
+    font-size: 10px;
+  }
+
+  .terminal-window-dots {
+    gap: 5px;
+  }
+
+  .terminal-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .terminal-output {
+    padding: 17px;
+    font-size: 12px;
+  }
+
+  .terminal-input-area {
+    margin: 0 10px;
+    padding: 10px;
+  }
+
+  .terminal-input-area .terminal-prompt {
+    display: none;
+  }
+
+  .terminal-input-area input {
+    font-size: 16px;
+  }
+
+  .terminal-quick-commands {
+    padding: 12px;
+  }
+
+  .terminal-footer {
+    padding: 10px 12px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .developer-terminal[open] {
+    animation: none;
+  }
+
+  .terminal-launcher:hover {
+    transform: none;
+  }
+}

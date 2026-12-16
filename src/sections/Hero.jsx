@@ -282,7 +282,11 @@ function Hero() {
               <span className="premium-gradient-text
               text-4xl sm:text-5xl font-bold">
 
-                MA
+                <img
+                  src={`${import.meta.env.BASE_URL}images/profile.jpg`}
+                  alt="Mohammadreza Abedrostami"
+                  className="hero-profile-image"
+              />
 
               </span>
 

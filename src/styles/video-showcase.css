@@ -1,0 +1,236 @@
+/* ==========================================
+   PREMIUM PROJECT VIDEO SHOWCASE
+========================================== */
+
+.project-video-showcase {
+  position: relative;
+
+  margin-top: 24px;
+  margin-bottom: 24px;
+
+  padding: 10px;
+
+  border-radius: 16px;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.65),
+    rgba(5, 8, 22, 0.85)
+  );
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.3),
+    0 0 25px rgba(34, 211, 238, 0.05);
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.project-video-showcase:hover {
+  border-color: rgba(103, 232, 249, 0.45);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(34, 211, 238, 0.12);
+}
+
+/* Video Header */
+
+.project-video-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 5px 5px 12px;
+
+  color: #67e8f9;
+
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.project-video-indicator {
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #22d3ee;
+
+  box-shadow: 0 0 12px #22d3ee;
+}
+
+.project-video-label {
+  margin-left: auto;
+
+  padding: 4px 8px;
+
+  border-radius: 5px;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+
+  background: rgba(167, 139, 250, 0.08);
+
+  color: #a78bfa;
+
+  font-size: 9px;
+}
+
+/* Video Container */
+
+.project-video-container {
+  position: relative;
+
+  width: 100%;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #020617;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.project-video-player {
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  object-fit: contain;
+
+  background: #000;
+}
+
+/* Video Caption */
+
+.project-video-caption {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 12px 5px 4px;
+
+  font-size: 11px;
+
+  color: #94a3b8;
+}
+
+.project-video-dot {
+  width: 5px;
+  height: 5px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #a78bfa;
+
+  box-shadow: 0 0 8px #a78bfa;
+}
+
+/* Mobile Optimization */
+
+@media (max-width: 640px) {
+
+  .project-video-showcase {
+    padding: 7px;
+  }
+
+  .project-video-header {
+    font-size: 9px;
+  }
+
+  .project-video-caption {
+    font-size: 10px;
+  }
+}
+
+/* ==========================================
+   STANDARD SIZE SCROLLABLE PROJECT CARDS
+========================================== */
+
+.projects-grid {
+  align-items: stretch;
+  grid-auto-rows: auto;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+
+  height: 560px;
+  min-height: 0;
+  min-width: 0;
+
+  overflow: hidden;
+}
+
+/* Keep the project header fixed */
+
+.project-card > :not(.project-card-content) {
+  flex-shrink: 0;
+}
+
+/* Scrollable card content */
+
+.project-card-content {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.4) transparent;
+
+  scrollbar-gutter: stable;
+}
+
+.project-card-content > * {
+  flex-shrink: 0;
+}
+
+/* Custom galaxy scrollbar */
+
+.project-card-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.project-card-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-card-content::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.3);
+  border-radius: 20px;
+}
+
+.project-card-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.7);
+}
+
+/* Keyboard accessibility */
+
+.project-card-content:focus-visible {
+  outline: 1px solid #67e8f9;
+  outline-offset: -2px;
+}
+
+/* Mobile optimization */
+
+@media (max-width: 767px) {
+  .project-card {
+    height: 520px;
+  }
+}

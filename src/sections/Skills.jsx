@@ -118,7 +118,7 @@ function Skills() {
 
         {/* Skills Grid */}
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="tilt-grid grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
           {skills.map((category, index) => {
 
@@ -139,7 +139,7 @@ function Skills() {
                   duration: reduceMotion ? 0 : 0.5,
                   delay: reduceMotion ? 0 : index * 0.06,
                 }}
-                className="group bg-slate-900 border border-white/10 rounded-2xl p-7 hover:border-blue-500/40 transition-colors duration-300"
+                className="tilt-card group bg-slate-900 border border-white/10 rounded-2xl p-7 hover:border-blue-500/40 transition-colors duration-300"
               >
 
                 {/* Category Icon */}

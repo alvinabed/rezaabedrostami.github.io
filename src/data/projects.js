@@ -1,4 +1,52 @@
+import adminWireframes from "./adminWireframes";
 const projects = [
+  {
+  id: 7,
+  title: "SohamStream",
+  subtitle: "Feature Phone Audio Streaming Application",
+  category: "UI/UX Design",
+  type: "Design Project",
+  status: "Completed",
+  year: "2026",
+  featured: true,
+  image: "images/sohamstream.png",
+
+  description:
+    "Designed an intuitive audio streaming experience for feature phones, focusing on physical keypad navigation, small screens, and simplified user interactions.",
+
+  problem:
+    "Designing an audio streaming interface for devices with limited screen space, physical buttons, and hardware constraints.",
+
+  approach:
+    "Created user flows, wireframes, and interactive prototypes with a focus on keypad-based navigation, visual hierarchy, accessibility, and usability.",
+
+  outcome:
+    "Created an interactive Figma prototype demonstrating an audio streaming experience adapted to feature phone limitations.",
+
+  technologies: [
+    "Figma",
+    "UI/UX Design",
+    "Prototyping",
+    "Interaction Design",
+    "Keypad Navigation",
+    "Feature Phone UX",
+  ],
+
+  prototypes: [
+    {
+      id: "feature-phone",
+      title: "Feature Phone Prototype",
+      description: "Explore the keypad-based audio experience",
+
+      url: "https://www.figma.com/proto/btycsRSVaWbjH7H3mGVdgn/Untitled?node-id=33-64797&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=33%3A65625&show-proto-sidebar=1",
+
+      embed: "https://embed.figma.com/proto/btycsRSVaWbjH7H3mGVdgn/Untitled?node-id=33-64797&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=33%3A65625&show-proto-sidebar=1&embed-host=share",
+    },
+  ],
+
+  github: null,
+  demo: null,
+},
   {
     id: 1,
     title: "TalkieTrail",
@@ -8,8 +56,26 @@ const projects = [
     status: "Completed",
     year: "2026",
     featured: true,
-    image: null,
+    image: "images/TalkieTrail.png",
     video: "videos/TalkieTrail.mp4",
+    wireframes: adminWireframes,
+
+    prototypes: [
+  {
+    id: "buyer",
+    title: "Buyer Prototype",
+    description: "Interactive buyer experience",
+    url: "https://www.figma.com/proto/btycsRSVaWbjH7H3mGVdgn/Untitled?node-id=3-17024&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A17050&show-proto-sidebar=1",
+    embed: "https://embed.figma.com/proto/btycsRSVaWbjH7H3mGVdgn/Untitled?node-id=3-17024&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A17050&show-proto-sidebar=1&embed-host=share",
+  },
+  {
+    id: "seller",
+    title: "Seller Prototype",
+    description: "Interactive seller experience",
+    url: "https://www.figma.com/proto/btycsRSVaWbjH7H3mGVdgn/Untitled?node-id=3-7156&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A7181&show-proto-sidebar=1",
+    embed: "https://embed.figma.com/proto/btycsRSVaWbjH7H3mGVdgn/Untitled?node-id=3-7156&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=3%3A7181&show-proto-sidebar=1&embed-host=share",
+  },
+],
 
     description:
       "Designed user-centred digital experiences for an audio streaming and commerce platform during my internship at Twilight21.",
@@ -44,7 +110,7 @@ const projects = [
     status: "Ongoing",
     year: "2026–2027",
     featured: true,
-    image: null,
+    image: "images/CATCH.png",
 
     description:
       "Investigating adaptive human–AI interfaces for coordination and decision-making in complex emergency response scenarios.",

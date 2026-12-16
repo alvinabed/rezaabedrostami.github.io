@@ -1,0 +1,413 @@
+/* ==========================================
+   FIGMA PROJECT SHOWCASE
+========================================== */
+
+.figma-showcase {
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+.figma-showcase-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 14px;
+
+  color: #a78bfa;
+
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+.figma-showcase-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================
+   PROTOTYPE BUTTONS
+========================================== */
+
+.figma-prototype-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 13px;
+
+  text-align: left;
+
+  border-radius: 12px;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.08),
+    rgba(15, 23, 42, 0.4)
+  );
+
+  color: #e2e8f0;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.figma-prototype-button:hover {
+  border-color: rgba(167, 139, 250, 0.6);
+
+  background: rgba(124, 58, 237, 0.15);
+
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.1);
+}
+
+.figma-prototype-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: rgba(167, 139, 250, 0.1);
+
+  color: #a78bfa;
+}
+
+.figma-prototype-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.figma-prototype-info strong {
+  display: block;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.figma-prototype-info span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+.figma-prototype-arrow {
+  flex-shrink: 0;
+
+  color: #a78bfa;
+}
+
+/* ==========================================
+   FIGMA DIALOG WINDOW
+========================================== */
+
+.figma-dialog {
+  position: fixed;
+  inset: 0;
+
+  margin: auto;
+  padding: 0;
+
+  width: min(1200px, calc(100% - 48px));
+  height: min(850px, calc(100dvh - 60px));
+
+  max-width: none;
+  max-height: none;
+
+  overflow: hidden;
+
+  border-radius: 22px;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+
+  background: rgba(8, 13, 27, 0.97);
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  color: #e2e8f0;
+
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(124, 58, 237, 0.12);
+}
+
+.figma-dialog:not([open]) {
+  display: none;
+}
+
+.figma-dialog[open] {
+  display: flex;
+  flex-direction: column;
+
+  animation: figma-appear 0.3s ease-out;
+}
+
+.figma-dialog::backdrop {
+  background: rgba(2, 6, 23, 0.65);
+
+  backdrop-filter: blur(8px);
+}
+
+@keyframes figma-appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   MAXIMIZED WINDOW
+========================================== */
+
+.figma-dialog.figma-maximized {
+  width: calc(100% - 24px);
+  height: calc(100dvh - 24px);
+}
+
+/* ==========================================
+   DIALOG HEADER
+========================================== */
+
+.figma-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  padding: 16px 22px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.figma-dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.figma-dialog-logo {
+  display: grid;
+  place-items: center;
+
+  width: 45px;
+  height: 45px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: rgba(167, 139, 250, 0.1);
+
+  color: #a78bfa;
+}
+
+.figma-dialog-title h2 {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.figma-dialog-title p {
+  margin: 4px 0 0;
+
+  color: #a78bfa;
+  font-size: 12px;
+}
+
+.figma-dialog-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.figma-dialog-actions button {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.03);
+
+  color: #94a3b8;
+
+  cursor: pointer;
+}
+
+.figma-dialog-actions button:hover {
+  background: rgba(167, 139, 250, 0.12);
+
+  color: white;
+}
+
+/* ==========================================
+   INTERACTIVE FIGMA VIEWER
+========================================== */
+
+.figma-dialog-content {
+  flex: 1;
+  min-height: 0;
+
+  padding: 12px;
+
+  background: #020617;
+}
+
+.figma-prototype-frame {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #0f172a;
+}
+
+/* ==========================================
+   DIALOG FOOTER
+========================================== */
+
+.figma-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  flex-shrink: 0;
+
+  padding: 14px 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.figma-live-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+
+  color: #4ade80;
+}
+
+.figma-live-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #4ade80;
+
+  box-shadow: 0 0 10px #4ade80;
+}
+
+.figma-external-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 10px 15px;
+
+  border-radius: 9px;
+  border: 1px solid rgba(167, 139, 250, 0.25);
+
+  background: rgba(167, 139, 250, 0.08);
+
+  color: #c4b5fd;
+  font-size: 12px;
+}
+
+.figma-external-link:hover {
+  border-color: #a78bfa;
+  color: white;
+}
+
+.figma-dialog button:focus-visible,
+.figma-showcase button:focus-visible,
+.figma-external-link:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   MOBILE DESIGN
+========================================== */
+
+@media (max-width: 640px) {
+
+  .figma-dialog,
+  .figma-dialog.figma-maximized {
+    width: calc(100% - 12px);
+    height: calc(100dvh - 20px);
+
+    border-radius: 14px;
+  }
+
+  .figma-dialog-header {
+    padding: 12px;
+  }
+
+  .figma-dialog-title h2 {
+    font-size: 14px;
+  }
+
+  .figma-dialog-content {
+    padding: 5px;
+  }
+
+  .figma-dialog-footer {
+    padding: 12px;
+  }
+
+  .figma-live-status {
+    font-size: 9px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .figma-dialog[open] {
+    animation: none;
+  }
+
+  .figma-prototype-button {
+    transition: none;
+  }
+}

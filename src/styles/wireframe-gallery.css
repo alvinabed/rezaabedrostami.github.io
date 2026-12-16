@@ -1,0 +1,285 @@
+/* ==========================================
+   ADMIN WIREFRAMES GALLERY
+========================================== */
+
+.admin-gallery-button {
+  margin-bottom: 15px;
+}
+
+.admin-gallery-button .figma-prototype-icon,
+.wireframe-dialog .figma-dialog-logo {
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.admin-gallery-button:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+/* Gallery Toolbar */
+
+.wireframe-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 22px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.025);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Section Selector */
+
+.wireframe-section-select {
+  background: #0f172a;
+  color: #67e8f9;
+  border: 1px solid rgba(103, 232, 249, 0.3);
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-size: 13px;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+.wireframe-section-select:hover {
+  border-color: #22d3ee;
+}
+
+.wireframe-section-select option {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.wireframe-current-title {
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Zoom Controls */
+
+.wireframe-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.wireframe-zoom-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(103, 232, 249, 0.15);
+  background: rgba(103, 232, 249, 0.05);
+  color: #67e8f9;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.wireframe-zoom-controls button:hover {
+  border-color: #22d3ee;
+}
+
+.wireframe-zoom-controls button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Main Image Viewer */
+
+.wireframe-viewer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+  gap: 12px;
+  padding: 18px;
+  overflow: hidden;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(30, 41, 59, 0.6),
+    transparent 75%
+  ), #020617;
+}
+
+.wireframe-viewport {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.45);
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.wireframe-image-stage {
+  display: grid;
+  place-items: center;
+}
+
+.wireframe-main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Previous and Next Buttons */
+
+.wireframe-navigation {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 55px;
+  border-radius: 12px;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  background: rgba(15, 23, 42, 0.8);
+  color: #67e8f9;
+  cursor: pointer;
+}
+
+.wireframe-navigation:hover {
+  border-color: #22d3ee;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.wireframe-navigation:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Thumbnail Gallery */
+
+.wireframe-thumbnails {
+  display: flex;
+  gap: 12px;
+  padding: 15px 20px;
+  flex-shrink: 0;
+  overflow-x: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.5);
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
+}
+
+.wireframe-thumbnail {
+  position: relative;
+  flex-shrink: 0;
+  width: 110px;
+  height: 75px;
+  padding: 5px;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 2px solid rgba(148, 163, 184, 0.15);
+  background: #0f172a;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.wireframe-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.wireframe-thumbnail span {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(2, 6, 23, 0.85);
+  color: #e2e8f0;
+  font-size: 10px;
+}
+
+.wireframe-thumbnail:hover,
+.wireframe-thumbnail.active {
+  opacity: 1;
+  border-color: #22d3ee;
+}
+
+.wireframe-thumbnail.active {
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.15);
+}
+
+/* Footer */
+
+.wireframe-counter {
+  color: #67e8f9;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wireframe-keyboard-tip {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.wireframe-dialog button:focus-visible,
+.wireframe-viewport:focus-visible,
+.wireframe-section-select:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: -2px;
+}
+
+/* Mobile Optimization */
+
+@media (max-width: 640px) {
+
+  .wireframe-toolbar {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .wireframe-viewer {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .wireframe-navigation {
+    width: 32px;
+    height: 44px;
+  }
+
+  .wireframe-thumbnail {
+    width: 80px;
+    height: 55px;
+  }
+
+  .wireframe-thumbnails {
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .wireframe-keyboard-tip {
+    display: none;
+  }
+
+  .wireframe-current-title {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wireframe-thumbnail {
+    transition: none;
+  }
+}

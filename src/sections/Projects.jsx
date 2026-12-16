@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 
 import projects from "../data/projects";
-
+import FigmaShowcase from "../components/FigmaShowcase";
+import WireframeGallery from "../components/WireframeGallery";
 const categories = [
   "All Projects",
   "UI/UX Design",
@@ -183,7 +184,11 @@ function Projects() {
                         src={`${baseUrl}${project.image}`}
                         alt={project.title}
                         loading="lazy"
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full ${
+                        project.title === "SohamStream"
+                        ? "object-contain p-2"
+                        : "object-cover object-center"
+        }`}
                       />
 
                     ) : (
@@ -315,6 +320,22 @@ function Projects() {
     </div>
 
   </div>
+)}
+{/* Figma Interactive Prototypes */}
+
+{project.prototypes?.length > 0 && (
+  <FigmaShowcase
+    prototypes={project.prototypes}
+    projectTitle={project.title}
+  />
+)}
+{/* Admin Wireframes Gallery */}
+
+{project.wireframes?.length > 0 && (
+  <WireframeGallery
+    wireframes={project.wireframes}
+    projectTitle={project.title}
+  />
 )}
 
                     {/* Technologies */}

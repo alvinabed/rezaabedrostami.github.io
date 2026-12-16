@@ -18,6 +18,7 @@ import "./styles/interactive-effects.css";
 import "./styles/terminal.css";
 
 import "./styles/video-showcase.css";
+import "./styles/figma-showcase.css";
 
 function App() {
   return (

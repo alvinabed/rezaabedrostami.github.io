@@ -47,6 +47,9 @@ jobs:
         with:
           path: ./dist
 
+      - name: Wait for Artifact Availability
+        run: sleep 60
+
       - name: Deploy Website
         id: deployment
         uses: actions/deploy-pages@v5
